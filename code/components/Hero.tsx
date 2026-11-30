@@ -110,7 +110,7 @@ export function Hero() {
             <span className="tick">Powered by</span>
             <span className="font-mono text-[13px] text-[var(--fg-dim)]">Gemini Vision</span>
             <span className="text-[var(--fg-mute)]">·</span>
-            <span className="font-mono text-[13px] text-[var(--fg-dim)]">Llama 3.3 70B</span>
+            <span className="font-mono text-[13px] text-[var(--fg-dim)]">GPT-OSS 120B</span>
           </div>
         </motion.div>
 

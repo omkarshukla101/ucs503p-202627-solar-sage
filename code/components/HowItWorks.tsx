@@ -20,7 +20,7 @@ const STEPS = [
     icon: FileText,
     label: "03 · Synthesize",
     title: "O&amp;M-grade report with prioritized actions",
-    body: "Llama 3.3 aggregates findings into a fleet health score, severity heatmap, ranked risks, quantified energy loss, and a 7/30/90-day action ladder.",
+    body: "GPT-OSS 120B (via Groq) aggregates findings into a fleet health score, severity heatmap, ranked risks, quantified energy loss, and a 7/30/90-day action ladder.",
   },
 ];
 

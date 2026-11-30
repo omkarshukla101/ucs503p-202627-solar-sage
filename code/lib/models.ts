@@ -8,7 +8,7 @@ export const MODELS = {
     "gemini-3-flash-preview",
     "gemini-3.8-flash",
   ],
-  synthesis: () => process.env.GROQ_MODEL || "llama-3.3-70b-versatile",
+  synthesis: () => process.env.GROQ_MODEL || "openai/gpt-oss-120b",
 };
 
 export function shortHash(input: string): string {

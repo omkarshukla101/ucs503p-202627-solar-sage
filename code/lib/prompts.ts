@@ -81,5 +81,16 @@ export const SYNTHESIS_USER = (panelsJsonOrPlaceholder: string | PanelAnalysis[]
   `Synthesize an executive O&M report from these panel inspections:\n${
     typeof panelsJsonOrPlaceholder === "string"
       ? panelsJsonOrPlaceholder
-      : JSON.stringify(panelsJsonOrPlaceholder)
+      : JSON.stringify(panelsJsonOrPlaceholder.map(compactPanelForSynthesis))
   }`;
+
+// The synthesis model only needs the findings, not image payloads or geometry.
+// Dropping base64 crops keeps requests well under free-tier token limits.
+function compactPanelForSynthesis(p: PanelAnalysis) {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { imageDataUrl, sourceBBox, exif, ...rest } = p;
+  return {
+    ...rest,
+    defects: rest.defects.map(({ bbox: _bbox, ...d }) => d),
+  };
+}

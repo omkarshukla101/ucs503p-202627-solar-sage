@@ -61,6 +61,30 @@ function extractJson(text: string): unknown {
   }
 }
 
+// Per-call timeout so a slow/overloaded model can't stall the whole pipeline.
+const CALL_TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS) || 30_000;
+
+// Circuit breaker: models that recently failed are skipped (until expiry) so
+// every call in a batch doesn't re-pay the cost of a quota/overload error.
+const modelCooldownUntil = new Map<string, number>();
+
+function cooldownFor(msg: string): number {
+  if (/\b404\b|NOT_FOUND/.test(msg)) return 60 * 60_000; // model unavailable for this key
+  if (/\b429\b|RESOURCE_EXHAUSTED|quota/i.test(msg)) return 5 * 60_000; // quota exhausted
+  if (/\b503\b|UNAVAILABLE|overloaded|high demand/i.test(msg)) return 60_000; // overloaded
+  if (/timed out/i.test(msg)) return 60_000;
+  return 0;
+}
+
+function orderedCandidates(): string[] {
+  const all = Array.from(new Set([MODELS.visionPrimary(), ...MODELS.visionFallbacks()]));
+  const now = Date.now();
+  const healthy = all.filter((m) => (modelCooldownUntil.get(m) ?? 0) <= now);
+  const cooling = all.filter((m) => (modelCooldownUntil.get(m) ?? 0) > now);
+  // Still try cooling-down models last, in case every model is marked bad.
+  return [...healthy, ...cooling];
+}
+
 async function generateWithFallback(
   systemInstruction: string,
   userPrompt: string,
@@ -68,13 +92,14 @@ async function generateWithFallback(
   mimeType: string
 ): Promise<{ text: string; model: string }> {
   const ai = getClient();
-  const candidates = Array.from(
-    new Set([MODELS.visionPrimary(), ...MODELS.visionFallbacks()])
-  );
+  const candidates = orderedCandidates();
+  const imageData = imageBuffer.toString("base64");
   let lastErr: unknown;
 
   for (const model of candidates) {
-    for (let attempt = 0; attempt < 2; attempt++) {
+    /* one attempt per model; failures move on to the next candidate */ {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), CALL_TIMEOUT_MS);
       try {
         const res = await ai.models.generateContent({
           model,
@@ -85,7 +110,7 @@ async function generateWithFallback(
                 {
                   inlineData: {
                     mimeType,
-                    data: imageBuffer.toString("base64"),
+                    data: imageData,
                   },
                 },
                 { text: userPrompt },
@@ -96,19 +121,25 @@ async function generateWithFallback(
             systemInstruction,
             responseMimeType: "application/json",
             temperature: 0.2,
+            abortSignal: controller.signal,
           },
         });
         const text = res.text ?? "";
         if (!text) throw new Error(`Empty response from ${model}`);
+        modelCooldownUntil.delete(model);
         return { text, model };
       } catch (e) {
-        lastErr = e;
-        const msg = e instanceof Error ? e.message : String(e);
-        if (attempt === 0 && (msg.includes("503") || msg.includes("UNAVAILABLE"))) {
-          await new Promise((r) => setTimeout(r, 1000));
-          continue;
-        }
-        break;
+        const msg = controller.signal.aborted
+          ? `${model} timed out after ${CALL_TIMEOUT_MS}ms`
+          : e instanceof Error
+            ? e.message
+            : String(e);
+        lastErr = new Error(msg);
+        const cd = cooldownFor(msg);
+        if (cd > 0) modelCooldownUntil.set(model, Date.now() + cd);
+        console.warn(`[gemini] ${model} failed, trying next model: ${msg.slice(0, 160)}`);
+      } finally {
+        clearTimeout(timer);
       }
     }
   }

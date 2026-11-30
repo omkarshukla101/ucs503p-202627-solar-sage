@@ -33,6 +33,19 @@ const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp", "image/heic", 
 
 const GATE_REJECT_THRESHOLD = 0.55;
 
+// Wide aerial shots can yield dozens of detections; each costs a vision call.
+// Keep the most confident, reasonably sized panels so a run stays fast.
+const MAX_PANELS_PER_IMAGE = Number(process.env.MAX_PANELS_PER_IMAGE) || 8;
+const MIN_PANEL_AREA = 0.004; // fraction of image area; smaller crops are too blurry to assess
+
+function selectPanels(panels: DetectedPanel[]): DetectedPanel[] {
+  const area = ([a, b, c, d]: DetectedPanel["bbox"]) => Math.abs((c - a) * (d - b));
+  return panels
+    .filter((p) => area(p.bbox) >= MIN_PANEL_AREA)
+    .sort((x, y) => y.confidence - x.confidence || area(y.bbox) - area(x.bbox))
+    .slice(0, MAX_PANELS_PER_IMAGE);
+}
+
 function sha256(buf: Buffer): string {
   return createHash("sha256").update(buf).digest("hex");
 }
@@ -193,7 +206,7 @@ export async function POST(req: NextRequest) {
 
         let detected: DetectedPanel[] = [];
         if (detRes.status === "fulfilled") {
-          detected = detRes.value.data;
+          detected = selectPanels(detRes.value.data);
         } else {
           const msg = detRes.reason instanceof Error ? detRes.reason.message : String(detRes.reason);
           send({ type: "detect_warn", fileName: file.name, message: msg });
@@ -356,7 +369,7 @@ export async function POST(req: NextRequest) {
             generatedAt: new Date().toISOString(),
             modelInfo: {
               vision: process.env.GEMINI_MODEL || "gemini-flash",
-              synthesis: process.env.GROQ_MODEL || "llama-3.3-70b-versatile",
+              synthesis: MODELS.synthesis(),
             },
           },
         });

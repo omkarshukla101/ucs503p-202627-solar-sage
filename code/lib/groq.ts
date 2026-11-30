@@ -97,19 +97,26 @@ export async function synthesizeReport(
   const localeNote =
     locale === "en" ? "Language: English." : `Respond in language code: ${locale}.`;
 
-  const completion = await groq.chat.completions.create({
-    model: MODELS.synthesis(),
-    temperature: 0.2,
-    response_format: { type: "json_object" },
-    messages: [
-      { role: "system", content: `${SYNTHESIS_SYSTEM}\n\n${personaNote}\n${localeNote}` },
-      { role: "user", content: SYNTHESIS_USER(panels) },
-    ],
-  });
+  try {
+    const completion = await groq.chat.completions.create({
+      model: MODELS.synthesis(),
+      temperature: 0.2,
+      response_format: { type: "json_object" },
+      messages: [
+        { role: "system", content: `${SYNTHESIS_SYSTEM}\n\n${personaNote}\n${localeNote}` },
+        { role: "user", content: SYNTHESIS_USER(panels) },
+      ],
+    });
 
-  const content = completion.choices?.[0]?.message?.content;
-  if (!content) throw new Error("Empty synthesis response from Groq");
+    const content = completion.choices?.[0]?.message?.content;
+    if (!content) throw new Error("Empty synthesis response from Groq");
 
-  const parsed = JSON.parse(content);
-  return SystemReportSchema.parse(parsed);
+    const parsed = JSON.parse(content);
+    return SystemReportSchema.parse(parsed);
+  } catch (e) {
+    // Never leave the user without a report: degrade to deterministic local aggregation.
+    const msg = e instanceof Error ? e.message : String(e);
+    console.warn(`[groq] synthesis failed, using local fallback report: ${msg.slice(0, 200)}`);
+    return localFallbackReport(panels);
+  }
 }
