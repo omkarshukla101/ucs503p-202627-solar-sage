@@ -429,22 +429,22 @@ Solar Sage AI is an autonomous **"Inspect-to-Clean"** system that uses drone ima
 
 <figure markdown>
   ![Use Case Diagram](solar_sage_use_case_diagram.png){ width="100%" loading=lazy }
-  <figcaption>Solar Sage AI — Use Case Diagram showing actor interactions and system boundaries</figcaption>
+  <figcaption>Solar Sage AI — Use Case Diagram of the web application</figcaption>
 </figure>
 
 ### Data Flow Diagrams
 
 === "Level 0 — Context"
 
-    ![DFD Level 0](dfd%20diagrams/dfd_level0.png){ width="100%" loading=lazy }
+    ![DFD Level 0](dfd%20diagrams/level0dfd.drawio.png){ width="100%" loading=lazy }
 
-=== "Level 1 — Subsystems"
+=== "Level 1 — Overall pipeline"
 
-    ![DFD Level 1](dfd%20diagrams/dfd_level1.png){ width="100%" loading=lazy }
+    ![DFD Level 1](dfd%20diagrams/dfdlevel1.drawio.png){ width="100%" loading=lazy }
 
-=== "Level 2 — Detailed"
+=== "Level 2 — Analyse panel images"
 
-    ![DFD Level 2](dfd%20diagrams/dfd_level2.png){ width="100%" loading=lazy }
+    ![DFD Level 2](dfd%20diagrams/level2dfd.drawio.png){ width="100%" loading=lazy }
 
 ---
 
