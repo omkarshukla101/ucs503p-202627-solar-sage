@@ -8,6 +8,9 @@ import { cn } from "@/lib/utils";
 import { WebcamCapture } from "./WebcamCapture";
 import { extractFrames } from "@/lib/videoFrames";
 
+// Must match MAX_FILES in app/api/analyze/route.ts.
+const MAX_FILES = 24;
+
 export type StagedFile = {
   id: string;
   file: File;
@@ -32,13 +35,23 @@ export function UploadZone({
 
   const stage = useCallback(
     (incoming: File[]) => {
-      const next: StagedFile[] = incoming.slice(0, 24).map((file) => ({
+      const room = Math.max(0, MAX_FILES - files.length);
+      const kept = incoming.slice(0, room);
+      const dropped = incoming.length - kept.length;
+      // Tell the user when the per-run limit cut their selection short, instead of
+      // silently discarding the extra files.
+      setError(
+        dropped > 0
+          ? `Only ${MAX_FILES} panels per run: ${dropped} ${dropped === 1 ? "file was" : "files were"} not added.`
+          : null
+      );
+      if (kept.length === 0) return;
+      const next: StagedFile[] = kept.map((file) => ({
         id: `${file.name}-${file.size}-${crypto.randomUUID().slice(0, 8)}`,
         file,
         previewUrl: URL.createObjectURL(file),
       }));
-      const merged = [...files, ...next].slice(0, 24);
-      setFiles(merged);
+      setFiles([...files, ...next]);
     },
     [files, setFiles]
   );
@@ -103,6 +116,7 @@ export function UploadZone({
     const f = files.find((x) => x.id === id);
     if (f) URL.revokeObjectURL(f.previewUrl);
     setFiles(files.filter((x) => x.id !== id));
+    setError(null);
   }
 
   return (
