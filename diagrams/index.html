@@ -524,10 +524,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#level-1-subsystem-diagram" class="md-nav__link">
+  <a href="#level-1-overall-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Level 1 — Subsystem Diagram
+        Level 1 — Overall Pipeline
       
     </span>
   </a>
@@ -535,10 +535,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#level-2-detailed-diagram" class="md-nav__link">
+  <a href="#level-2-analyse-panel-images-process-20" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Level 2 — Detailed Diagram
+        Level 2 — Analyse Panel Images (Process 2.0)
       
     </span>
   </a>
@@ -566,6 +566,50 @@
     <span class="md-ellipsis">
       
         Entity-Relationship (ER) Diagram
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#class-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class Diagram
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequence-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequence Diagram
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#collaboration-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collaboration Diagram
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deployment-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deployment Diagram
       
     </span>
   </a>
@@ -706,10 +750,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#level-1-subsystem-diagram" class="md-nav__link">
+  <a href="#level-1-overall-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Level 1 — Subsystem Diagram
+        Level 1 — Overall Pipeline
       
     </span>
   </a>
@@ -717,10 +761,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#level-2-detailed-diagram" class="md-nav__link">
+  <a href="#level-2-analyse-panel-images-process-20" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Level 2 — Detailed Diagram
+        Level 2 — Analyse Panel Images (Process 2.0)
       
     </span>
   </a>
@@ -748,6 +792,50 @@
     <span class="md-ellipsis">
       
         Entity-Relationship (ER) Diagram
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#class-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class Diagram
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequence-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequence Diagram
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#collaboration-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collaboration Diagram
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deployment-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deployment Diagram
       
     </span>
   </a>
@@ -786,78 +874,52 @@
 
 
 <h1 id="diagrams">📐 Diagrams<a class="headerlink" href="#diagrams" title="Permanent link">&para;</a></h1>
-<p>This section contains all system design diagrams for the Solar Sage AI project.</p>
+<p>This section contains the system design diagrams for Solar Sage AI as built and deployed: a Next.js web application that inspects solar panel photos with Google Gemini and writes maintenance reports with GPT-OSS 120B on Groq.</p>
+<p>Every image below is an editable draw.io file: open the PNG directly in <a href="https://app.diagrams.net">draw.io</a> to change it.</p>
 <h2 id="use-case-diagram">Use Case Diagram<a class="headerlink" href="#use-case-diagram" title="Permanent link">&para;</a></h2>
-<p>The use case diagram shows the interactions between actors (Operator, Drone, System) and the core functionalities of the Solar Sage AI platform.</p>
+<p>The use case diagram shows what each actor can do with the system. The User uploads photos, runs AI inspections and works with the results (report, chat, repair simulator, comparison, timeline, history, export and sharing). A Report Viewer can only open shared reports. The Gemini Vision API and Groq LLM API take part as external systems. «include» marks steps an inspection always performs; «extend» marks optional behaviour.</p>
 <p><img alt="Use Case Diagram" loading="lazy" src="../solar_sage_use_case_diagram.png" width="100%" /></p>
 <hr />
 <h2 id="data-flow-diagrams">Data Flow Diagrams<a class="headerlink" href="#data-flow-diagrams" title="Permanent link">&para;</a></h2>
 <h3 id="level-0-context-diagram">Level 0 — Context Diagram<a class="headerlink" href="#level-0-context-diagram" title="Permanent link">&para;</a></h3>
-<p>The context-level DFD shows the system as a single process with external entities (Operator, Drone, Solar Panels) and the data flows between them.</p>
-<p><img alt="DFD Level 0" loading="lazy" src="dfd%20diagrams/dfd_level0.png" width="100%" /></p>
+<p>The context diagram shows the whole application as a single process and the data it exchanges with four external entities: the User, the Report Viewer, the Gemini Vision API and the Groq LLM API.</p>
+<p><img alt="DFD Level 0" loading="lazy" src="../dfd%20diagrams/level0dfd.drawio.png" width="100%" /></p>
 <hr />
-<h3 id="level-1-subsystem-diagram">Level 1 — Subsystem Diagram<a class="headerlink" href="#level-1-subsystem-diagram" title="Permanent link">&para;</a></h3>
-<p>The Level 1 DFD breaks the system into its major subsystems: Image Processing, Decision Engine, Actuation Controller, and Dashboard.</p>
-<p><img alt="DFD Level 1" loading="lazy" src="dfd%20diagrams/dfd_level1.png" width="100%" /></p>
+<h3 id="level-1-overall-pipeline">Level 1 — Overall Pipeline<a class="headerlink" href="#level-1-overall-pipeline" title="Permanent link">&para;</a></h3>
+<p>Level 1 splits the system into six processes: validate and normalise the upload, analyse panel images, synthesise the fleet report, explore the report, answer questions, and export or share. It also shows two data stores: the browser's inspection history and the share store.</p>
+<p><img alt="DFD Level 1" loading="lazy" src="../dfd%20diagrams/dfdlevel1.drawio.png" width="100%" /></p>
 <hr />
-<h3 id="level-2-detailed-diagram">Level 2 — Detailed Diagram<a class="headerlink" href="#level-2-detailed-diagram" title="Permanent link">&para;</a></h3>
-<p>The Level 2 DFD provides a granular view of internal data flows within each subsystem, including the multi-agent decision pipeline.</p>
-<p><img alt="DFD Level 2" loading="lazy" src="dfd%20diagrams/dfd_level2.png" width="100%" /></p>
+<h3 id="level-2-analyse-panel-images-process-20">Level 2 — Analyse Panel Images (Process 2.0)<a class="headerlink" href="#level-2-analyse-panel-images-process-20" title="Permanent link">&para;</a></h3>
+<p>Level 2 expands process 2.0 into five steps: the solar-panel gate check, panel detection, panel selection and cropping, inspection against the 21-defect taxonomy, and schema validation with panel IDs.</p>
+<p><img alt="DFD Level 2" loading="lazy" src="../dfd%20diagrams/level2dfd.drawio.png" width="100%" /></p>
 <hr />
 <h2 id="activity-diagram">Activity Diagram<a class="headerlink" href="#activity-diagram" title="Permanent link">&para;</a></h2>
-<p>The activity diagram illustrates the complete operational workflow of Solar Sage AI—from autonomous drone image capture, OpenCV segmentation, and multi-agent AI dirt scoring, to conditional ESP32 actuation, metric logging, and panel looping.</p>
+<p>The activity diagram follows one batch of photos through the system, with swimlanes for the User, Browser, Next.js API, Gemini and Groq. It covers the rate-limit check, parallel gate and detection, per-panel inspection loops, and the fallback report when Groq is unavailable.</p>
 <p><img alt="Activity Diagram" loading="lazy" src="../solar_sage_activity_diagram.png" width="100%" /></p>
 <hr />
 <h2 id="entity-relationship-er-diagram">Entity-Relationship (ER) Diagram<a class="headerlink" href="#entity-relationship-er-diagram" title="Permanent link">&para;</a></h2>
-<p>The Entity-Relationship (ER) diagram models the core entities, attributes, and relational mappings for the Solar Sage AI system—capturing the operational pipeline across Operators, Drones, Scan Missions, Solar Panel Arrays, Dirt Detection events, Cleaning Actions, and Metric Logging.</p>
+<p>The ER diagram models the data behind an inspection in Chen notation. An Organisation runs Inspections. Each Inspection contains Panel Analyses (each with Defects), is summarised by one Fleet Report (with Top Risks and Recommendations), and can be shared as Share Links.</p>
 <p><img alt="Entity-Relationship (ER) Diagram" loading="lazy" src="../solar_sage_er_diagram_upscaled.png" width="100%" /></p>
 <hr />
+<h2 id="class-diagram">Class Diagram<a class="headerlink" href="#class-diagram" title="Permanent link">&para;</a></h2>
+<p>The class diagram shows the main TypeScript modules, React components and Zod data types, with their attributes and methods as they appear in the code.</p>
+<p><img alt="Class Diagram" loading="lazy" src="../class_diagram.drawio.png" width="100%" /></p>
+<hr />
+<h2 id="sequence-diagram">Sequence Diagram<a class="headerlink" href="#sequence-diagram" title="Permanent link">&para;</a></h2>
+<p>The sequence diagram shows one call to <code>POST /api/analyze</code>, from upload to saved report. It includes the <code>break</code>, <code>loop</code>, <code>par</code> and <code>alt</code> fragments for validation, per-image and per-panel work, and the Groq fallback.</p>
+<p><img alt="Sequence Diagram" loading="lazy" src="../sequencediagram.drawio.png" width="100%" /></p>
+<hr />
+<h2 id="collaboration-diagram">Collaboration Diagram<a class="headerlink" href="#collaboration-diagram" title="Permanent link">&para;</a></h2>
+<p>The collaboration (communication) diagram shows the same interaction as the sequence diagram, with the same message numbers, as links between the collaborating objects.</p>
+<p><img alt="Collaboration Diagram" loading="lazy" src="../collaboration.drawio.png" width="100%" /></p>
+<hr />
+<h2 id="deployment-diagram">Deployment Diagram<a class="headerlink" href="#deployment-diagram" title="Permanent link">&para;</a></h2>
+<p>The deployment diagram shows the production setup. The user's browser connects to Vercel (edge network and Node.js serverless functions), which calls the Gemini API and GroqCloud. Deploys go out from the developer workstation with the Vercel CLI.</p>
+<p><img alt="Deployment Diagram" loading="lazy" src="../deployment.drawio.png" width="100%" /></p>
+<hr />
 <h2 id="gantt-chart-project-timeline">Gantt Chart — Project Timeline<a class="headerlink" href="#gantt-chart-project-timeline" title="Permanent link">&para;</a></h2>
-<p>The Gantt chart shows the complete project timeline across all six phases, from research through final demo, with task dependencies and milestone markers.</p>
-<pre class="mermaid"><code>gantt
-    title Solar Sage AI — Project Timeline (UCS503P)
-    dateFormat  YYYY-MM-DD
-    axisFormat  %b %d
-
-    section Phase 1 - Research &amp; Proposal
-    Literature survey on drone-based solar cleaning   :a1, 2026-08-01, 18d
-    Problem statement definition                      :a2, 2026-08-05, 10d
-    Solution approach design                          :a3, after a2, 12d
-    Project proposal report (LaTeX)                   :a4, 2026-08-15, 16d
-    Proposal Submission                               :milestone, m1, 2026-08-31, 0d
-
-    section Phase 2 - System Design
-    Use case diagram                                  :b1, 2026-09-01, 10d
-    DFD Level 0, 1, 2                                 :b2, 2026-09-05, 12d
-    System architecture design                        :b3, 2026-09-10, 14d
-    Tech stack finalization (OpenCV, ESP32, Python)    :b4, 2026-09-08, 10d
-    GitHub Pages documentation site                   :b5, 2026-09-15, 15d
-
-    section Phase 3 - Core Development
-    CI/CD pipeline setup                              :c1, 2026-09-25, 12d
-    Drone image capture pipeline                      :c2, 2026-10-01, 15d
-    ESP32 servo &amp; pump actuation prototype            :c3, 2026-10-05, 20d
-    OpenCV panel segmentation &amp; dirt detection         :c4, 2026-10-10, 22d
-    Dirt scoring engine (0-100 heuristic)             :c5, 2026-10-20, 15d
-    Multi-agent decision layer                        :c6, 2026-10-15, 25d
-    Prototype Demo                                    :milestone, m2, 2026-11-10, 0d
-
-    section Phase 4 - Dashboard &amp; Integration
-    Web dashboard (per-panel metrics, efficiency, ROI):d1, 2026-11-01, 18d
-    End-to-end detect-and-clean loop integration      :d2, 2026-11-05, 20d
-    Containerized deployment                          :d3, 2026-11-20, 10d
-
-    section Phase 5 - Testing &amp; Validation
-    Water, electrical &amp; dust tests on test array      :e1, 2026-11-15, 15d
-    Baseline vs. automated cleaning comparison        :e2, 2026-11-20, 15d
-    Latency and accuracy benchmarking                 :e3, 2026-11-25, 15d
-    Bug fixes and optimization                        :e4, 2026-12-01, 12d
-
-    section Phase 6 - Final Report &amp; Demo
-    Final project report (LaTeX)                      :f1, 2026-12-01, 15d
-    Project demo preparation                          :f2, 2026-12-08, 10d
-    Documentation finalization                        :f3, 2026-12-10, 8d
-    Final Report Submission                           :milestone, m3, 2026-12-20, 0d</code></pre>
+<p>The Gantt chart shows the project timeline from August to December 2026, reconstructed from the repository's commit history and the weekly journals.</p>
+<p><img alt="Gantt Chart" loading="lazy" src="../gantchart.drawio.png" width="100%" /></p>
 
 
 
@@ -878,7 +940,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 13, 2026 03:51:18 UTC">October 13, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 16:32:45 UTC">November 30, 2026</span>
   </span>
 
     
@@ -889,12 +951,13 @@
   <span class="md-source-file__fact">
     <span class="md-icon" title="Contributors">
       
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5.5A3.5 3.5 0 0 1 15.5 9a3.5 3.5 0 0 1-3.5 3.5A3.5 3.5 0 0 1 8.5 9 3.5 3.5 0 0 1 12 5.5M5 8c.56 0 1.08.15 1.53.42-.15 1.43.27 2.85 1.13 3.96C7.16 13.34 6.16 14 5 14a3 3 0 0 1-3-3 3 3 0 0 1 3-3m14 0a3 3 0 0 1 3 3 3 3 0 0 1-3 3c-1.16 0-2.16-.66-2.66-1.62a5.54 5.54 0 0 0 1.13-3.96c.45-.27.97-.42 1.53-.42M5.5 18.25c0-2.07 2.91-3.75 6.5-3.75s6.5 1.68 6.5 3.75V20h-13zM0 20v-1.5c0-1.39 1.89-2.56 4.45-2.9-.59.68-.95 1.62-.95 2.65V20zm24 0h-3.5v-1.75c0-1.03-.36-1.97-.95-2.65 2.56.34 4.45 1.51 4.45 2.9z"/></svg>
       
     </span>
     <nav>
       
-        <a href="mailto:sahilsoni@sahils-macbook-air-4.local">Sahil Soni</a>
+        <a href="mailto:sahilsoni@sahils-macbook-air-4.local">Sahil Soni</a>, 
+        <a href="mailto:183347100+iamsahilx@users.noreply.github.com">Sahil Soni</a>
     </nav>
   </span>
 

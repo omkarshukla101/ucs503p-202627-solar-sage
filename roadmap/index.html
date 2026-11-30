@@ -851,51 +851,8 @@
 
 <hr />
 <h2 id="visual-timeline-gantt-chart">Visual Timeline — Gantt Chart<a class="headerlink" href="#visual-timeline-gantt-chart" title="Permanent link">&para;</a></h2>
-<p>The interactive Gantt chart below details all 6 project phases, tasks, dependencies, and milestones from August to December 2026:</p>
-<pre class="mermaid"><code>gantt
-    title Solar Sage AI — Project Timeline (UCS503P)
-    dateFormat  YYYY-MM-DD
-    axisFormat  %b %d
-
-    section Phase 1 - Research &amp; Proposal
-    Literature survey on drone-based solar cleaning   :a1, 2026-08-01, 18d
-    Problem statement definition                      :a2, 2026-08-05, 10d
-    Solution approach design                          :a3, after a2, 12d
-    Project proposal report (LaTeX)                   :a4, 2026-08-15, 16d
-    Proposal Submission                               :milestone, m1, 2026-08-31, 0d
-
-    section Phase 2 - System Design
-    Use case diagram                                  :b1, 2026-09-01, 10d
-    DFD Level 0, 1, 2                                 :b2, 2026-09-05, 12d
-    System architecture design                        :b3, 2026-09-10, 14d
-    Tech stack finalization (OpenCV, ESP32, Python)    :b4, 2026-09-08, 10d
-    GitHub Pages documentation site                   :b5, 2026-09-15, 15d
-
-    section Phase 3 - Core Development
-    CI/CD pipeline setup                              :c1, 2026-09-25, 12d
-    Drone image capture pipeline                      :c2, 2026-10-01, 15d
-    ESP32 servo &amp; pump actuation prototype            :c3, 2026-10-05, 20d
-    OpenCV panel segmentation &amp; dirt detection         :c4, 2026-10-10, 22d
-    Dirt scoring engine (0-100 heuristic)             :c5, 2026-10-20, 15d
-    Multi-agent decision layer                        :c6, 2026-10-15, 25d
-    Prototype Demo                                    :milestone, m2, 2026-11-10, 0d
-
-    section Phase 4 - Dashboard &amp; Integration
-    Web dashboard (per-panel metrics, efficiency, ROI):d1, 2026-11-01, 18d
-    End-to-end detect-and-clean loop integration      :d2, 2026-11-05, 20d
-    Containerized deployment                          :d3, 2026-11-20, 10d
-
-    section Phase 5 - Testing &amp; Validation
-    Water, electrical &amp; dust tests on test array      :e1, 2026-11-15, 15d
-    Baseline vs. automated cleaning comparison        :e2, 2026-11-20, 15d
-    Latency and accuracy benchmarking                 :e3, 2026-11-25, 15d
-    Bug fixes and optimization                        :e4, 2026-12-01, 12d
-
-    section Phase 6 - Final Report &amp; Demo
-    Final project report (LaTeX)                      :f1, 2026-12-01, 15d
-    Project demo preparation                          :f2, 2026-12-08, 10d
-    Documentation finalization                        :f3, 2026-12-10, 8d
-    Final Report Submission                           :milestone, m3, 2026-12-20, 0d</code></pre>
+<p>The Gantt chart below shows the project timeline from August to December 2026, reconstructed from the repository's commit history and the weekly journals:</p>
+<p><img alt="Gantt Chart" loading="lazy" src="../gantchart.drawio.png" width="100%" /></p>
 <hr />
 <h2 id="deliverables-summary">Deliverables Summary<a class="headerlink" href="#deliverables-summary" title="Permanent link">&para;</a></h2>
 <h3 id="iteration-1-initial">Iteration 1 (Initial)<a class="headerlink" href="#iteration-1-initial" title="Permanent link">&para;</a></h3>
@@ -961,7 +918,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 15, 2026 02:54:50 UTC">September 15, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 16:32:45 UTC">November 30, 2026</span>
   </span>
 
     
@@ -972,12 +929,13 @@
   <span class="md-source-file__fact">
     <span class="md-icon" title="Contributors">
       
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5.5A3.5 3.5 0 0 1 15.5 9a3.5 3.5 0 0 1-3.5 3.5A3.5 3.5 0 0 1 8.5 9 3.5 3.5 0 0 1 12 5.5M5 8c.56 0 1.08.15 1.53.42-.15 1.43.27 2.85 1.13 3.96C7.16 13.34 6.16 14 5 14a3 3 0 0 1-3-3 3 3 0 0 1 3-3m14 0a3 3 0 0 1 3 3 3 3 0 0 1-3 3c-1.16 0-2.16-.66-2.66-1.62a5.54 5.54 0 0 0 1.13-3.96c.45-.27.97-.42 1.53-.42M5.5 18.25c0-2.07 2.91-3.75 6.5-3.75s6.5 1.68 6.5 3.75V20h-13zM0 20v-1.5c0-1.39 1.89-2.56 4.45-2.9-.59.68-.95 1.62-.95 2.65V20zm24 0h-3.5v-1.75c0-1.03-.36-1.97-.95-2.65 2.56.34 4.45 1.51 4.45 2.9z"/></svg>
       
     </span>
     <nav>
       
-        <a href="mailto:sahilsoni@sahils-macbook-air-4.local">Sahil Soni</a>
+        <a href="mailto:sahilsoni@sahils-macbook-air-4.local">Sahil Soni</a>, 
+        <a href="mailto:183347100+iamsahilx@users.noreply.github.com">Sahil Soni</a>
     </nav>
   </span>
 
