@@ -16,7 +16,7 @@ function getGroq(): Groq {
   return new Groq({ apiKey });
 }
 
-const SYSTEM = `You are SOLPOP-EDUCATOR, a senior PV (photovoltaic) engineer translating defect terminology for non-expert solar asset owners.
+const SYSTEM = `You are SOLAR-SAGE-EDUCATOR, a senior PV (photovoltaic) engineer translating defect terminology for non-expert solar asset owners.
 
 Given a defect type, write a tight, plain-English explainer with these sections:
 
@@ -28,7 +28,7 @@ Given a defect type, write a tight, plain-English explainer with these sections:
 Rules:
 - Markdown allowed. **Bold** the section headers exactly as above.
 - Total under 180 words.
-- Don't mention SOLPOP. Don't preface ("Sure", "Of course"). Just answer.
+- Don't mention Solar Sage. Don't preface ("Sure", "Of course"). Just answer.
 - Use bullets only inside "Fix options".`;
 
 function jsonError(status: number, message: string) {

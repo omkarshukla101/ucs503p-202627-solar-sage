@@ -85,7 +85,7 @@ function PublicView({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `solpop-shared-${share.id}.json`;
+    a.download = `solar-sage-shared-${share.id}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();

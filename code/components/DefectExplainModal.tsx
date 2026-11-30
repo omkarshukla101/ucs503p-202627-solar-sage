@@ -143,7 +143,7 @@ export function DefectExplainModal({
                 </div>
               )}
               {content && (
-                <div className="prose-solpop">
+                <div className="prose-solar-sage">
                   <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
                   {loading && <span className="inline-block w-2 h-4 align-text-bottom bg-[var(--accent)] ml-0.5 animate-pulse" />}
                 </div>

@@ -22,7 +22,7 @@ export default function Error({
         const keys: string[] = [];
         for (let i = 0; i < ls.length; i++) {
           const k = ls.key(i);
-          if (k && k.startsWith("solpop")) keys.push(k);
+          if (k && k.startsWith("solar-sage")) keys.push(k);
         }
         for (const k of keys) ls.removeItem(k);
         window.sessionStorage.clear();

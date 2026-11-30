@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
     return jsonError(500, `PDF render failed: ${msg}`);
   }
 
-  const filename = `solpop-${sessionId.replace(/[^a-z0-9]+/gi, "-")}.pdf`;
+  const filename = `solar-sage-${sessionId.replace(/[^a-z0-9]+/gi, "-")}.pdf`;
   return new Response(new Uint8Array(buffer), {
     status: 200,
     headers: {

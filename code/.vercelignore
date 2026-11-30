@@ -2,9 +2,9 @@
 # Set env vars in the Vercel dashboard (Project → Settings → Environment Variables).
 .env
 .env*.local
-.solpop-audit/
-.solpop-shares/
-solpop.db*
+.solar-sage-audit/
+.solar-sage-shares/
+solar-sage.db*
 node_modules/
 .next/
 tsconfig.tsbuildinfo

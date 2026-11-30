@@ -57,7 +57,7 @@ export default function GalleryPage() {
               transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
               className="mt-8 max-w-[60ch] body-lg"
             >
-              Six real solar panel photos, bundled and ready to push through the live SOLPOP
+              Six real solar panel photos, bundled and ready to push through the live Solar Sage
               pipeline. Click any tile to run inspection on that single image, or hit
               &ldquo;Run the full demo&rdquo; below to feed all six in one shot.
             </motion.p>

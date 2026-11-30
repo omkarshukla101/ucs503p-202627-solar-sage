@@ -1,4 +1,4 @@
-# Solpop master plan
+# Solar Sage master plan
 
 Living document. Source of truth for what's built, what's queued, what's deferred.
 
@@ -109,7 +109,7 @@ Phase 1 starter set + critical gap closures we can ship locally without external
 - **Error boundaries** — `app/inspect/error.tsx`, `app/sessions/[id]/error.tsx`, `app/chat/[id]/error.tsx`, `app/global-error.tsx`.
 - **Rate-limit middleware** — token bucket per IP for `/api/chat`, `/api/explain`, `/api/synthesize`. 60 req/min default.
 - **Body-size cap** — 8 MB on JSON endpoints, larger only on `/api/analyze` and `/api/share` POST.
-- **DB-backed share store** — replace `.solpop-shares/<id>.json` filesystem with sqlite (Drizzle). Multi-process safe. Foundation for Phase 1.2.
+- **DB-backed share store** — replace `.solar-sage-shares/<id>.json` filesystem with sqlite (Drizzle). Multi-process safe. Foundation for Phase 1.2.
 
 ### What we're NOT shipping this session (need user-provided creds)
 

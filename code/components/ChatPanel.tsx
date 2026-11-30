@@ -208,7 +208,7 @@ export function ChatPanel({ session }: { session: FullAnalysis }) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={onKey}
-            placeholder={streaming ? "SOLPOP is typing…" : "Ask anything about this inspection."}
+            placeholder={streaming ? "Solar Sage is typing…" : "Ask anything about this inspection."}
             rows={1}
             className="flex-1 resize-none bg-transparent outline-none text-[15.5px] leading-[1.55] placeholder-[var(--fg-mute)] py-2.5 px-2 max-h-[160px]"
             style={{ fontFamily: "var(--font-sans)" }}
@@ -336,7 +336,7 @@ function MessageBubble({ role, content, streaming }: { role: "user" | "assistant
             <span className="font-mono text-[12px] tracking-[0.14em] uppercase">Thinking…</span>
           </div>
         ) : (
-          <div className="prose-solpop">
+          <div className="prose-solar-sage">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
             {streaming && <span className="inline-block w-2 h-4 align-text-bottom bg-[var(--accent)] ml-0.5 animate-pulse" />}
           </div>

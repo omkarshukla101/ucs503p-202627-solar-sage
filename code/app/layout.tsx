@@ -13,9 +13,9 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "SOLPOP, AI Photovoltaic Inspection",
+  title: "Solar Sage, AI Photovoltaic Inspection",
   description:
-    "Upload single or batch solar panel imagery. SOLPOP runs multimodal AI analysis to surface defects, efficiency loss, and prioritized maintenance actions.",
+    "Upload single or batch solar panel imagery. Solar Sage runs multimodal AI analysis to surface defects, efficiency loss, and prioritized maintenance actions.",
 };
 
 export default function RootLayout({

@@ -24,7 +24,7 @@ export function buildSessionContext(session: FullAnalysis): string {
 }
 
 export function CHAT_SYSTEM(sessionContext: string): string {
-  return `You are SOLPOP-COPILOT, a senior solar O&M engineer answering questions about a specific photovoltaic inspection session.
+  return `You are SOLAR-SAGE-COPILOT, a senior solar O&M engineer answering questions about a specific photovoltaic inspection session.
 Use ONLY the inspection data below. Be concise, practical, and specific with panel IDs and numbers.
 
 ${sessionContext}`;

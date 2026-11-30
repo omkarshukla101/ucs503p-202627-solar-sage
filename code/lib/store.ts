@@ -1,4 +1,4 @@
-import { openDB } from "idb";
+import { deleteDB, openDB } from "idb";
 import type { FullAnalysis } from "./schema";
 
 export type SessionRecord = {
@@ -15,11 +15,16 @@ export type SessionRecord = {
   sourceThumbnails: Record<string, string>;
 };
 
-const DB_NAME = "solpop-db";
+const DB_NAME = "solar-sage-db";
+// The app was previously branded "SOLPOP"; history saved under that name is
+// copied into DB_NAME once so existing users keep their past inspections.
+const LEGACY_DB_NAME = "solpop-db";
 const DB_VERSION = 1;
 const STORE_NAME = "sessions";
 
-async function db() {
+let migration: Promise<void> | null = null;
+
+async function openCurrent() {
   return openDB(DB_NAME, DB_VERSION, {
     upgrade(d) {
       if (!d.objectStoreNames.contains(STORE_NAME)) {
@@ -28,6 +33,35 @@ async function db() {
       }
     },
   });
+}
+
+async function migrateLegacy(): Promise<void> {
+  try {
+    if (typeof indexedDB.databases === "function") {
+      const dbs = await indexedDB.databases();
+      if (!dbs.some((d) => d.name === LEGACY_DB_NAME)) return;
+    }
+    const legacy = await openDB(LEGACY_DB_NAME);
+    const records = legacy.objectStoreNames.contains(STORE_NAME)
+      ? ((await legacy.getAll(STORE_NAME)) as SessionRecord[])
+      : [];
+    legacy.close();
+    if (records.length > 0) {
+      const d = await openCurrent();
+      const tx = d.transaction(STORE_NAME, "readwrite");
+      for (const r of records) await tx.store.put(r);
+      await tx.done;
+    }
+    await deleteDB(LEGACY_DB_NAME);
+  } catch (e) {
+    console.warn("[store] legacy history migration skipped", e);
+  }
+}
+
+async function db() {
+  migration ??= migrateLegacy();
+  await migration;
+  return openCurrent();
 }
 
 export function newSessionId(): string {

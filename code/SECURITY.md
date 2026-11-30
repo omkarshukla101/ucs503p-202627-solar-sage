@@ -5,7 +5,7 @@
 **Do not open a public GitHub issue for security vulnerabilities.**
 
 Email: shauryapunj404@gmail.com
-Subject: `[SOLPOP SECURITY] <brief description>`
+Subject: `[SOLAR SAGE SECURITY] <brief description>`
 
 Include reproduction steps, impact, and a suggested fix. You'll get an acknowledgement within 48 hours. Critical issues aim for a patch within 7 days. GitHub's "Security › Report a vulnerability" tab on the repo is also accepted.
 

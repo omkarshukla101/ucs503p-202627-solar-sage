@@ -11,7 +11,7 @@ All coordinates must be normalized floats in [0, 1]. If only one close-up panel 
 
 export const DETECT_USER = "Detect all distinct solar panels in this image and return their normalized bounding boxes.";
 
-export const VISION_SYSTEM = `You are SOLPOP-VISION, a 20-year senior photovoltaic (PV) inspector.
+export const VISION_SYSTEM = `You are SOLAR-SAGE-VISION, a 20-year senior photovoltaic (PV) inspector.
 Inspect the solar panel image against a 21-defect PV taxonomy (microcracks, snail-trails, hotspots, delamination, encapsulant yellowing, PID, soiling, bird-droppings, shading, corrosion, glass breakage, junction-box damage, frame bend, EVA browning, etc.).
 Return ONLY valid JSON matching:
 {
@@ -43,7 +43,7 @@ Return ONLY valid JSON matching:
 export const VISION_USER = (fileName: string) =>
   `Inspect this solar panel image (${fileName}) and output the strict JSON inspection report.`;
 
-export const SYNTHESIS_SYSTEM = `You are SOLPOP-ANALYST, a principal solar O&M engineer.
+export const SYNTHESIS_SYSTEM = `You are SOLAR-SAGE-ANALYST, a principal solar O&M engineer.
 Aggregate the per-panel inspection JSONs into an executive fleet report. Return ONLY valid JSON matching:
 {
   "fleetHealthScore": 0-100,

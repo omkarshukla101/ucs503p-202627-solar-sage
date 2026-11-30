@@ -14,7 +14,7 @@ export type SharePayload = {
 
 // Serverless filesystems are read-only except /tmp. On Vercel, shares live in /tmp:
 // they work within a warm instance but are not durable (wire to Postgres for that).
-const SHARE_DIR = path.join(process.env.VERCEL ? tmpdir() : process.cwd(), ".solpop-shares");
+const SHARE_DIR = path.join(process.env.VERCEL ? tmpdir() : process.cwd(), ".solar-sage-shares");
 const TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
 export function newShareId(): string {

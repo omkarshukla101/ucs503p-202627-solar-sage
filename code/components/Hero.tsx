@@ -89,7 +89,7 @@ export function Hero() {
           transition={{ duration: 0.9, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="mt-8 md:mt-10 max-w-[720px] body-lg text-[1.18rem] md:text-[1.32rem] leading-[1.5]"
         >
-          SOLPOP ingests a single panel photo or an entire fleet upload, runs frontier vision
+          Solar Sage ingests a single panel photo or an entire fleet upload, runs frontier vision
           models against a 21-defect taxonomy, and synthesizes an executive O&amp;M report with
           quantified efficiency loss and prioritized actions, in under a minute.
         </motion.p>

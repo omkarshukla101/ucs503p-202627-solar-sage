@@ -21,7 +21,7 @@ type DetectedSource = {
   boxes: DetectedBox[];
 };
 
-export function SolpopApp() {
+export function SolarSageApp() {
   const [files, setFiles] = useState<StagedFile[]>([]);
   const [phase, setPhase] = useState<Phase>("idle");
   const [pending, setPending] = useState<Record<string, Pending>>({});
@@ -290,7 +290,7 @@ export function SolpopApp() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `solpop-report-${new Date().toISOString().slice(0, 19).replace(/:/g, "-")}.json`;
+    a.download = `solar-sage-report-${new Date().toISOString().slice(0, 19).replace(/:/g, "-")}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();

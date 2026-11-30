@@ -5,7 +5,7 @@ const url = process.env.DATABASE_URL;
 const isPostgres =
   !!url && (url.startsWith("postgres://") || url.startsWith("postgresql://"));
 
-const sqliteFile = process.env.SQLITE_PATH ?? path.join(process.cwd(), "solpop.db");
+const sqliteFile = process.env.SQLITE_PATH ?? path.join(process.cwd(), "solar-sage.db");
 
 const config: Config = isPostgres
   ? {

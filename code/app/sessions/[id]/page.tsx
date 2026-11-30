@@ -150,7 +150,7 @@ function SessionView({
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `solpop-${session.id}.pdf`;
+      a.download = `solar-sage-${session.id}.pdf`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -201,7 +201,7 @@ function SessionView({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `solpop-session-${session.id}.json`;
+    a.download = `solar-sage-session-${session.id}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();

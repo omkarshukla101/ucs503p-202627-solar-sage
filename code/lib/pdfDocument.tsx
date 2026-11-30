@@ -91,7 +91,7 @@ export function ReportDocument({
       React.createElement(
         View,
         { style: styles.header },
-        React.createElement(Text, { style: styles.title }, "SOLPOP · Photovoltaic Inspection Report"),
+        React.createElement(Text, { style: styles.title }, "Solar Sage · Photovoltaic Inspection Report"),
         React.createElement(
           Text,
           { style: styles.subtitle },
