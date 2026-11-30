@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import type { FullAnalysis } from "./schema";
 
@@ -11,7 +12,9 @@ export type SharePayload = {
   label?: string;
 };
 
-const SHARE_DIR = path.join(process.cwd(), ".solpop-shares");
+// Serverless filesystems are read-only except /tmp. On Vercel, shares live in /tmp:
+// they work within a warm instance but are not durable (wire to Postgres for that).
+const SHARE_DIR = path.join(process.env.VERCEL ? tmpdir() : process.cwd(), ".solpop-shares");
 const TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
 export function newShareId(): string {

@@ -8,10 +8,15 @@ import { MODELS, modelVersion, shortHash } from "@/lib/models";
 export const runtime = "nodejs";
 export const maxDuration = 120;
 
-const apiKey = process.env.GROQ_API_KEY!;
 const model = MODELS.synthesis();
 
-const groq = new Groq({ apiKey });
+// Create the client per request: instantiating at module load crashes `next build`
+// (page-data collection) whenever GROQ_API_KEY isn't set in the build environment.
+function getGroq(): Groq {
+  const apiKey = process.env.GROQ_API_KEY?.trim();
+  if (!apiKey) throw new Error("GROQ_API_KEY is not configured");
+  return new Groq({ apiKey });
+}
 
 type ClientMessage = { role: "user" | "assistant"; content: string };
 
@@ -79,7 +84,7 @@ async function handler(req: Request): Promise<Response> {
       let errMsg: string | null = null;
 
       try {
-        const completion = await groq.chat.completions.create({
+        const completion = await getGroq().chat.completions.create({
           model,
           messages,
           temperature: 0.4,

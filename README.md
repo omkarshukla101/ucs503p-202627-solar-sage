@@ -14,6 +14,8 @@
 
 **UCS503P - Software Engineering Project | Thapar Institute of Engineering & Technology | 2026-27**
 
+**Live web app:** [solar-sage-black.vercel.app](https://solar-sage-black.vercel.app) · source in [`code/`](code/) ([setup & deploy notes](code/README.md))
+
 ---
 
 </div>

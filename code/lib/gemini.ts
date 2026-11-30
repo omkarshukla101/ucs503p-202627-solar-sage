@@ -85,6 +85,17 @@ function orderedCandidates(): string[] {
   return [...healthy, ...cooling];
 }
 
+/** Short, human-readable reason for a failed Gemini call (raw errors are JSON blobs). */
+function describeFailure(msg: string): string {
+  if (/\b429\b|RESOURCE_EXHAUSTED|quota/i.test(msg)) return "quota reached";
+  if (/\b503\b|UNAVAILABLE|overloaded|high demand/i.test(msg)) return "overloaded";
+  if (/timed out/i.test(msg)) return "timed out";
+  if (/\b404\b|NOT_FOUND/.test(msg)) return "not available for this API key";
+  if (/\b40[13]\b|API key|PERMISSION_DENIED|UNAUTHENTICATED/i.test(msg)) return "API key rejected";
+  if (/JSON|parse/i.test(msg)) return "returned an unreadable response";
+  return msg.length > 120 ? msg.slice(0, 120) + "…" : msg;
+}
+
 async function generateWithFallback(
   systemInstruction: string,
   userPrompt: string,
@@ -92,58 +103,50 @@ async function generateWithFallback(
   mimeType: string
 ): Promise<{ text: string; model: string }> {
   const ai = getClient();
-  const candidates = orderedCandidates();
   const imageData = imageBuffer.toString("base64");
-  let lastErr: unknown;
+  const failures: string[] = [];
 
-  for (const model of candidates) {
-    /* one attempt per model; failures move on to the next candidate */ {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), CALL_TIMEOUT_MS);
-      try {
-        const res = await ai.models.generateContent({
-          model,
-          contents: [
-            {
-              role: "user",
-              parts: [
-                {
-                  inlineData: {
-                    mimeType,
-                    data: imageData,
-                  },
-                },
-                { text: userPrompt },
-              ],
-            },
-          ],
-          config: {
-            systemInstruction,
-            responseMimeType: "application/json",
-            temperature: 0.2,
-            abortSignal: controller.signal,
+  // One attempt per model; any failure moves on to the next candidate.
+  for (const model of orderedCandidates()) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), CALL_TIMEOUT_MS);
+    try {
+      const res = await ai.models.generateContent({
+        model,
+        contents: [
+          {
+            role: "user",
+            parts: [{ inlineData: { mimeType, data: imageData } }, { text: userPrompt }],
           },
-        });
-        const text = res.text ?? "";
-        if (!text) throw new Error(`Empty response from ${model}`);
-        modelCooldownUntil.delete(model);
-        return { text, model };
-      } catch (e) {
-        const msg = controller.signal.aborted
-          ? `${model} timed out after ${CALL_TIMEOUT_MS}ms`
-          : e instanceof Error
-            ? e.message
-            : String(e);
-        lastErr = new Error(msg);
-        const cd = cooldownFor(msg);
-        if (cd > 0) modelCooldownUntil.set(model, Date.now() + cd);
-        console.warn(`[gemini] ${model} failed, trying next model: ${msg.slice(0, 160)}`);
-      } finally {
-        clearTimeout(timer);
-      }
+        ],
+        config: {
+          systemInstruction,
+          responseMimeType: "application/json",
+          temperature: 0.2,
+          abortSignal: controller.signal,
+        },
+      });
+      const text = res.text ?? "";
+      if (!text) throw new Error(`Empty response from ${model}`);
+      modelCooldownUntil.delete(model);
+      return { text, model };
+    } catch (e) {
+      const msg = controller.signal.aborted
+        ? `${model} timed out after ${CALL_TIMEOUT_MS}ms`
+        : e instanceof Error
+          ? e.message
+          : String(e);
+      const cd = cooldownFor(msg);
+      if (cd > 0) modelCooldownUntil.set(model, Date.now() + cd);
+      failures.push(`${model}: ${describeFailure(msg)}`);
+      console.warn(`[gemini] ${model} failed, trying next model: ${msg.slice(0, 160)}`);
+    } finally {
+      clearTimeout(timer);
     }
   }
-  throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
+  throw new Error(
+    `AI vision service unavailable (${failures.join("; ")}). Please try again in a minute.`
+  );
 }
 
 export async function gatePanelImageWithMeta(buffer: Buffer, mimeType: string) {

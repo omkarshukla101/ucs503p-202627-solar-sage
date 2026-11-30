@@ -6,10 +6,15 @@ import { MODELS, modelVersion } from "@/lib/models";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const apiKey = process.env.GROQ_API_KEY!;
 const model = MODELS.synthesis();
 
-const groq = new Groq({ apiKey });
+// Create the client per request: instantiating at module load crashes `next build`
+// (page-data collection) whenever GROQ_API_KEY isn't set in the build environment.
+function getGroq(): Groq {
+  const apiKey = process.env.GROQ_API_KEY?.trim();
+  if (!apiKey) throw new Error("GROQ_API_KEY is not configured");
+  return new Groq({ apiKey });
+}
 
 const SYSTEM = `You are SOLPOP-EDUCATOR, a senior PV (photovoltaic) engineer translating defect terminology for non-expert solar asset owners.
 
@@ -70,7 +75,7 @@ async function handler(req: Request): Promise<Response> {
       const send = (obj: unknown) => controller.enqueue(enc.encode(JSON.stringify(obj) + "\n"));
       let errMsg: string | null = null;
       try {
-        const completion = await groq.chat.completions.create({
+        const completion = await getGroq().chat.completions.create({
           model,
           temperature: 0.4,
           max_tokens: 700,

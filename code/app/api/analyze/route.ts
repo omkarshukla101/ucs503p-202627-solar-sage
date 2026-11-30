@@ -316,6 +316,10 @@ export async function POST(req: NextRequest) {
               () => analyzePanelImageWithMeta(j.buffer, j.mimeType, jobLabel)
             );
             const panel = out.data;
+            // The model often echoes the prompt example ("PNL-001") or the source file
+            // name; IDs are used as UI keys, so assign stable unique values here.
+            panel.panelId = `PNL-${String(i + 1).padStart(3, "0")}`;
+            panel.fileName = jobLabel;
             // Carry source provenance so client can route to the right thumbnail/overlay
             panel.sourceFileName = j.sourceFileName;
             panel.sourceIndex = j.sourceIndex;

@@ -97,13 +97,17 @@ export async function synthesizeReport(
   const localeNote =
     locale === "en" ? "Language: English." : `Respond in language code: ${locale}.`;
 
+  const today = new Date().toISOString().slice(0, 10);
   try {
     const completion = await groq.chat.completions.create({
       model: MODELS.synthesis(),
       temperature: 0.2,
       response_format: { type: "json_object" },
       messages: [
-        { role: "system", content: `${SYNTHESIS_SYSTEM}\n\n${personaNote}\n${localeNote}` },
+        {
+          role: "system",
+          content: `${SYNTHESIS_SYSTEM}\n\n${personaNote}\n${localeNote}\nToday's date is ${today}; base any dates (e.g. maintenanceWindow) on it.`,
+        },
         { role: "user", content: SYNTHESIS_USER(panels) },
       ],
     });

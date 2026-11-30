@@ -21,6 +21,7 @@ import { diffPanels, daysBetween, type TimelineDiff } from "@/lib/timeline";
 import { CountUp } from "./CountUp";
 import { BBoxOverlay } from "./BBoxOverlay";
 import { cn } from "@/lib/utils";
+import { downscaleForUpload } from "@/lib/imageDataUrl";
 
 type Phase = "idle" | "running" | "done" | "error";
 
@@ -73,7 +74,8 @@ export function TimelineCompare({
     setError(null);
 
     const fd = new FormData();
-    fd.append("images", file, file.name);
+    const upload = await downscaleForUpload(file);
+    fd.append("images", upload, upload.name);
 
     let res: Response;
     try {

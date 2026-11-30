@@ -9,7 +9,7 @@ import { PanelReportSheet } from "./PanelReportSheet";
 import { OverviewCard, type DetectedBox } from "./OverviewCard";
 import { loadSamplesByIds } from "@/lib/samples";
 import { newSessionId, saveSession } from "@/lib/store";
-import { fileToDataUrl } from "@/lib/imageDataUrl";
+import { downscaleForUpload, fileToDataUrl } from "@/lib/imageDataUrl";
 import type { BBox, FullAnalysis, PanelAnalysis } from "@/lib/schema";
 
 type Phase = "idle" | "running" | "synthesizing" | "complete" | "error";
@@ -112,7 +112,8 @@ export function SolpopApp() {
     setPending(initial);
 
     const fd = new FormData();
-    for (const f of files) fd.append("images", f.file, f.file.name);
+    const uploads = await Promise.all(files.map((f) => downscaleForUpload(f.file)));
+    for (const u of uploads) fd.append("images", u, u.name);
 
     let res: Response;
     try {

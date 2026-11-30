@@ -1,0 +1,10 @@
+# Never upload local secrets or local-only data with `vercel deploy`.
+# Set env vars in the Vercel dashboard (Project → Settings → Environment Variables).
+.env
+.env*.local
+.solpop-audit/
+.solpop-shares/
+solpop.db*
+node_modules/
+.next/
+tsconfig.tsbuildinfo

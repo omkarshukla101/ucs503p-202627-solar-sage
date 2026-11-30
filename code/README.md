@@ -6,6 +6,8 @@ Drop a photo of a solar panel. SOLPOP looks at it the way a 20-year inspector wo
 
 It works for one panel or twenty-four at once. It takes about a minute.
 
+**Live demo:** https://solar-sage-black.vercel.app
+
 ---
 
 ## The idea
@@ -14,7 +16,7 @@ Solar farms lose roughly 5 to 15% of their output every year to stuff that's vis
 
 SOLPOP skips that.
 
-A frontier vision model (Gemini) inspects each image against a 21-defect taxonomy, microcracks, snail-trails, PID, delamination, encapsulant yellowing, shading, soiling, the works, and emits structured JSON. A reasoning model (Llama 3.3 70B on Groq) then aggregates every finding into an executive O&M report: a fleet health score, severity heatmap, ranked risks, quantified energy loss in kWh/kW, and a 7/30/90-day action ladder.
+A frontier vision model (Gemini) inspects each image against a 21-defect taxonomy, microcracks, snail-trails, PID, delamination, encapsulant yellowing, shading, soiling, the works, and emits structured JSON. A reasoning model (GPT-OSS 120B on Groq) then aggregates every finding into an executive O&M report: a fleet health score, severity heatmap, ranked risks, quantified energy loss in kWh/kW, and a 7/30/90-day action ladder.
 
 The whole pipeline runs as a streaming API. You watch panels light up green one by one as their analysis lands, and the dashboard assembles itself live.
 
@@ -28,7 +30,7 @@ That's the whole product. Two models, in series, doing what one model can't.
 
 **Inspect.** Each image gets pushed through Gemini with a prompt that turns it into a senior PV inspector. Output is a strict JSON object: panel type guess, cell count, cleanliness score, condition score, defect list (each with severity, location, confidence, estimated efficiency loss, notes), immediate actions, image-quality grade.
 
-**Synthesize.** Once every panel finishes, the array of inspection JSONs gets handed to Llama 3.3 with a different prompt, this one a principal O&M engineer. Output is a fleet-level report: health score weighted by per-panel condition, severity distribution, top risks with affected panel IDs, prioritized recommendations with expected impact, annual kWh/kW loss estimate, qualitative revenue-at-risk band, maintenance window, next inspection date.
+**Synthesize.** Once every panel finishes, the array of inspection JSONs gets handed to GPT-OSS 120B with a different prompt, this one a principal O&M engineer. Output is a fleet-level report: health score weighted by per-panel condition, severity distribution, top risks with affected panel IDs, prioritized recommendations with expected impact, annual kWh/kW loss estimate, qualitative revenue-at-risk band, maintenance window, next inspection date.
 
 **Drill down.** The dashboard renders as a bento grid. Click any panel card or any panel ID inside the risks list, a full-screen sheet flies in from the right with the deep dive: hero image, calibrated metrics, every defect as its own card, the inspector's narrative, every recommended action.
 
@@ -43,8 +45,9 @@ That's the whole product. Two models, in series, doing what one model can't.
 - **Tailwind v4** + a custom design system (industrial-brutalist meets editorial, Geist mono ticks, Instrument Serif display, warm-amber accent on near-black)
 - **Framer Motion** for spring sheets, scroll-linked parallax (`useScroll` + `useSpring`), `whileInView` reveals, hover lifts, count-ups
 - **Lenis** smooth-scroll for that Apple/Framer-site momentum
-- **Gemini** (`@google/genai`) for vision, primary model from env, automatic fallback to `gemini-2.5-flash` → `gemini-2.0-flash` if the primary 404s
-- **Groq SDK** for synthesis on `llama-3.3-70b-versatile`, JSON-mode forced
+- **Gemini** (`@google/genai`) for vision. Primary model from `GEMINI_MODEL`, then a fallback chain (`gemini-3.5-flash` → `gemini-3.1-flash-lite` → `gemini-3-flash-preview` → `gemini-3.8-flash`). Each call has a 30 s timeout, and models that hit quota, overload or 404 are put on a short cooldown so later calls skip them
+- **Groq SDK** for synthesis on `openai/gpt-oss-120b` (override with `GROQ_MODEL`), JSON mode forced. If Groq fails, a deterministic local report is generated instead
+- **sharp** for server-side image normalisation and per-panel cropping
 - **react-dropzone** for drag/drop/paste, **lucide-react** for icons
 
 The route handler runs on Node and streams **NDJSON** events (`start`, `progress`, `panel`, `synthesizing`, `report`, `error`, `done`) so the UI can light up panels the instant each one finishes, no waiting for the slowest image.
@@ -108,32 +111,52 @@ solpop/
 ## Getting it running locally
 
 ```bash
-git clone https://github.com/ShAuRyA-Noodle/Solpop.git
-cd Solpop
+git clone https://github.com/omkarshukla101/ucs503p-202627-solar-sage.git
+cd ucs503p-202627-solar-sage/code
 npm install
 ```
 
-Create `.env.local` in the project root:
+Create `.env.local` in `code/`:
 
 ```bash
 GROQ_API_KEY=your_groq_key
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=openai/gpt-oss-120b
 
 GEMINI_API_KEY=your_gemini_key
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3-flash-preview
 ```
 
 Then:
 
 ```bash
-npm run dev
+npm run dev -- --webpack
 ```
+
+(`--webpack` avoids a Turbopack PostCSS worker crash seen on Node 24. `npm run build` works as-is.)
 
 Open `http://localhost:3000`. Drag a solar panel image into the dropzone. Hit Analyze. Watch it work.
 
 Get keys at:
 - Groq: https://console.groq.com/keys
 - Gemini: https://aistudio.google.com/apikey
+
+Free-tier Gemini keys allow roughly 20 requests per model per day. One photo costs 2 calls (solar-panel check + panel detection) plus 1 per detected panel (capped at 8 via `MAX_PANELS_PER_IMAGE`).
+
+---
+
+## Deploying to Vercel
+
+The app deploys as-is; no Vercel-specific code paths beyond the notes below.
+
+1. Import the repo (or run `npx vercel` inside `code/`) with **Root Directory = `code`**.
+2. In **Project → Settings → Environment Variables**, add `GEMINI_API_KEY`, `GEMINI_MODEL`, `GROQ_API_KEY`, `GROQ_MODEL` as *Secret* values for Production (and Preview if needed), then redeploy.
+3. `next.config.ts` explicitly traces sharp's Linux `libvips` binaries into the API functions. Without that, image routes fail with `ERR_DLOPEN_FAILED`.
+
+Serverless constraints worth knowing:
+- Request bodies are capped at ~4.5 MB, so the browser downscales photos over 1.5 MB to 1600 px JPEG before upload (the server normalises to 1280 px anyway).
+- The filesystem is read-only except `/tmp`. Share links (`/r/[id]`) and the audit log are written there, so they only survive while an instance is warm. Wire `lib/shareStore.ts` to Postgres (the `shares` table in `drizzle/`) for durable links.
+- Rate limiting (`lib/rateLimit.ts`) is in-memory per instance.
+- Inspection sessions themselves live in the browser (IndexedDB), so they are unaffected.
 
 ---
 

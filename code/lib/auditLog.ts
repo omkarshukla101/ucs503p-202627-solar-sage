@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { appendFile, mkdir } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
 
 export function hashJson(obj: unknown): string {
@@ -22,7 +23,7 @@ export type AuditEntry = {
 
 export async function audit(entry: AuditEntry): Promise<void> {
   try {
-    const dir = path.join(process.cwd(), ".solpop-audit");
+    const dir = path.join(process.env.VERCEL ? tmpdir() : process.cwd(), ".solpop-audit");
     await mkdir(dir, { recursive: true });
     const day = new Date().toISOString().slice(0, 10);
     const line = JSON.stringify({ ts: new Date().toISOString(), ...entry }) + "\n";
