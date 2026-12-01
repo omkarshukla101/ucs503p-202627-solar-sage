@@ -91,24 +91,24 @@
     <div class="profile-avatar">SG</div>
     <h3>Shorya Gupta</h3>
     <p class="roll">Roll No: 1024030752</p>
-    <span class="role-badge">Perception & Vision</span>
-    <p class="bio">Working on the drone imagery pipeline, OpenCV-based detection, and panel segmentation algorithms.</p>
+    <span class="role-badge">Drone & Hardware</span>
+    <p class="bio">Built the ArduPilot drone side: autonomous inspection flights, camera payload, telemetry and image capture for the web app.</p>
   </div>
 
   <div class="profile-card">
     <div class="profile-avatar">OS</div>
     <h3>Omkar Shukla</h3>
     <p class="roll">Roll No: 1024030757</p>
-    <span class="role-badge">Backend & AI Agents</span>
-    <p class="bio">Building the multi-agent decision layer, dirt scoring engine, and backend infrastructure.</p>
+    <span class="role-badge">Full-Stack (Backend lead)</span>
+    <p class="bio">Built the AI vision pipeline (Gemini detection and inspection), upload and live-inspection interface, rate limiting and logging.</p>
   </div>
 
   <div class="profile-card">
     <div class="profile-avatar">SS</div>
     <h3>Sahil Soni</h3>
     <p class="roll">Roll No: 1024030760</p>
-    <span class="role-badge">Hardware & Dashboard</span>
-    <p class="bio">Developing the ESP32 actuation layer, servo/pump control, and the monitoring dashboard.</p>
+    <span class="role-badge">Full-Stack (Frontend lead)</span>
+    <p class="bio">Built the report dashboard, history, compare, chat and simulator, the Groq report synthesis and the Vercel deployment.</p>
   </div>
 </div>
 

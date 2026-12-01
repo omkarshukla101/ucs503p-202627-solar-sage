@@ -3,52 +3,49 @@
 - **Name:** Sahil Soni
 - **Roll No:** 1024030760
 - **Project Name:** Solar Sage AI
-- **Role:** UI/UX & Frontend Developer
+- **Role:** Full-Stack Developer (Frontend lead; report synthesis, chat and deployment backend)
 
 ---
 
 ## Week 1 (Aug 3 - Aug 9): UI/UX Ideation & System Flow Planning
 
 - Collaborated on understanding the solar-panel maintenance problem and defining the MVP requirements for Solar Sage AI.
-- Studied the overall workflow involving drone inspection, computer vision, AI-agent decisions, and automated cleaning.
-- Designed the initial UI/UX structure for presenting panel conditions, inspection results, and system decisions.
-- Planned the application navigation, dashboard structure, and reusable frontend components.
+- Worked with Omkar to split the web application between us: I lead the frontend and own the report, chat and deployment parts of the backend.
+- Designed the initial UI/UX structure for presenting panel conditions, inspection results and maintenance recommendations.
+- Planned the application navigation (Home, Inspect, Gallery, History, Compare) and the reusable component structure.
 
 ---
 
-## Week 2 (Aug 10 - Aug 16): Wireframing & Frontend Environment
+## Week 2 (Aug 10 - Aug 16): Wireframing & Frontend Setup
 
-- Set up the frontend development environment and organized the project structure.
-- Created wireframes for the main monitoring dashboard and panel-analysis interfaces.
-- Designed layouts for displaying solar-panel images, detected defects/dirt levels, and inspection results.
-- Planned the visualization of AI-agent outputs and important system metrics in a user-friendly manner.
-
----
-
-## Week 3 (Aug 17 - Aug 23): Dashboard & Panel Analysis Interface
-
-- Developed the initial frontend dashboard for monitoring solar-panel inspection activities.
-- Implemented UI components for displaying individual panel analysis, including panel scores and inspection information.
-- Worked on interfaces for displaying computer-vision results and panel conditions.
-- Designed the frontend flow for moving from image inspection to AI-based recommendations and cleaning actions.
+- Set up the Next.js, React, TypeScript and Tailwind CSS frontend and organised the component structure.
+- Created wireframes for the inspection workspace, the executive report dashboard and the per-panel report sheet.
+- Built the design system: colour tokens, typography, severity colour scale and motion guidelines.
+- Defined the shared data types (panel analysis and fleet report) with Omkar so the frontend and backend could be built in parallel.
 
 ---
 
-## Week 4 (Aug 24 - Aug 30): AI Decision & Data Visualization Integration
+## Week 3 (Aug 17 - Aug 23): Report Dashboard & Synthesis Backend
 
-- Integrated dynamic data into the frontend to display AI-agent decisions and panel-level analysis.
-- Developed UI components for representing panel priority, dirt levels, efficiency gains, and other relevant metrics.
-- Worked on visualizing the relationship between detected panel conditions and recommended cleaning actions.
-- Improved the dashboard's navigation, responsiveness, and consistency across different screens.
+- Developed the executive report dashboard: fleet health score, severity counts, ranked risks, recommendations and energy loss.
+- Built the panel cards and the full-screen panel report sheet with defect bounding boxes drawn on the image.
+- Implemented the report synthesis backend that sends the panel findings to GPT-OSS 120B on Groq and validates the returned JSON.
+- Added the `/api/synthesize` route so a saved report can be rewritten for different audiences and languages.
 
 ---
 
-## Week 5 (Aug 31 - Sep 6): Dashboard Refinement & Final Testing
+## Week 4 (Aug 24 - Aug 30): History, Compare, Chat & Simulator
 
-- Refined the overall dashboard design to provide a professional and cohesive monitoring interface.
-- Implemented and polished views for batch analysis, panel-level results, and performance comparisons.
-- Added visual representations of important metrics such as dirt score, efficiency gain, and savings.
-- Conducted frontend testing to ensure accurate data rendering and smooth navigation.
-- Finalized UI/UX refinements and prepared the frontend for the final project demonstration.
+- Implemented inspection history stored in the browser (IndexedDB), with the History and saved-inspection pages.
+- Built the Compare and Timeline pages for side-by-side and before/after panel comparison.
+- Developed the chat and defect-explainer features with their `/api/chat` and `/api/explain` routes, plus the what-if repair simulator.
+- Added PDF and JSON export of reports and the shareable report link page.
 
-*Note: The dashboard shown on page 6 of the PDF report reflects this work, including panel analysis results, performance comparison, batch analysis, dirt scores, efficiency gains, and savings.*
+---
+
+## Week 5 (Aug 31 - Sep 6): Deployment, Polish & Testing
+
+- Deployed the application to Vercel and configured environment variables and the image-processing library for serverless use.
+- Refined the dashboard design, responsiveness and animations for a polished, consistent interface.
+- Added a local fallback report so users still get results if the synthesis service fails.
+- Conducted frontend and end-to-end testing with Omkar and prepared the application for the project demonstration.
