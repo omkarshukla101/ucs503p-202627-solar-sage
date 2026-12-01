@@ -114,7 +114,11 @@
 
 The Gantt chart below shows the project timeline from August to December 2026, reconstructed from the repository's commit history and the weekly journals:
 
-![Gantt Chart](gantchart.drawio.png){ width="100%" loading=lazy }
+<object data="Solar_Sage_Gantt_Chart.pdf" type="application/pdf" width="100%" height="560">
+  <a href="Solar_Sage_Gantt_Chart.pdf">Open the Gantt chart (PDF)</a>
+</object>
+
+[Download the Gantt chart (PDF)](Solar_Sage_Gantt_Chart.pdf)
 
 ---
 
