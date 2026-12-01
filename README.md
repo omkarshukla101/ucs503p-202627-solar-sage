@@ -170,6 +170,17 @@ The full set of system design diagrams is available on our [documentation site](
   </tr>
 </table>
 
+## Use of AI Tools
+
+In the final stage of the project (30 November to 1 December 2026), the team used Claude, an AI coding assistant made by Anthropic, under the direction of Sahil Soni. Claude helped to:
+
+- debug and harden the inspection pipeline (call timeouts, AI model fallback, and fixing the report-writing model)
+- deploy the web application to Vercel
+- rename the app to Solar Sage and add the message shown when more than 24 files are uploaded
+- write the final project report, redraw the design diagrams, and update the test cases, journals and team page
+
+The team designed and built the application, decided what to change and test, and reviewed and approved every change before it was published. The AI-assisted changes are the commits made from 30 November 2026 onwards.
+
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
