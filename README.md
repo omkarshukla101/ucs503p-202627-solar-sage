@@ -160,6 +160,7 @@ The full set of system design diagrams is available on our [documentation site](
 | Prototype Stage Report | `project-report-prototype-stage/` |
 | Final Report | [`project-report-final/SolarSage_Final_Project_Report.pdf`](project-report-final/SolarSage_Final_Project_Report.pdf) |
 | Final Presentation | [`project-report-final/Solar-Sage-AI_final_ppt.pdf`](project-report-final/Solar-Sage-AI_final_ppt.pdf) |
+| Test Cases | [`project-report-final/Solar_Sage_Test_Cases.pdf`](project-report-final/Solar_Sage_Test_Cases.pdf) |
 
 ## Team
 
