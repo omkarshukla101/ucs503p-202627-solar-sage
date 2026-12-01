@@ -166,9 +166,9 @@ The full set of system design diagrams is available on our [documentation site](
 
 <table>
   <tr>
-    <td align="center"><b>Shorya Gupta</b><br/>1024030752<br/><sub>Perception and Vision</sub></td>
-    <td align="center"><b>Omkar Shukla</b><br/>1024030757<br/><sub>Backend and AI Agents</sub></td>
-    <td align="center"><b>Sahil Soni</b><br/>1024030760<br/><sub>Hardware and Dashboard</sub></td>
+    <td align="center"><b>Shorya Gupta</b><br/>1024030752<br/><sub>Drone and Hardware</sub></td>
+    <td align="center"><b>Omkar Shukla</b><br/>1024030757<br/><sub>Full-Stack (Backend lead)</sub></td>
+    <td align="center"><b>Sahil Soni</b><br/>1024030760<br/><sub>Full-Stack (Frontend lead)</sub></td>
   </tr>
 </table>
 
