@@ -547,10 +547,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#week-3-aug-17-aug-23-backend-pipeline-design" class="md-nav__link">
+  <a href="#week-3-aug-17-aug-23-ai-vision-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Week 3 (Aug 17 - Aug 23): Backend Pipeline Design
+        Week 3 (Aug 17 - Aug 23): AI Vision Pipeline
       
     </span>
   </a>
@@ -558,10 +558,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#week-4-aug-24-aug-30-system-diagrams-backend-environment" class="md-nav__link">
+  <a href="#week-4-aug-24-aug-30-system-diagrams-upload-interface-security" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Week 4 (Aug 24 - Aug 30): System Diagrams &amp; Backend Environment
+        Week 4 (Aug 24 - Aug 30): System Diagrams, Upload Interface &amp; Security
       
     </span>
   </a>
@@ -569,10 +569,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#week-5-aug-31-sep-6-explain-chat-feature-testing-final-integration" class="md-nav__link">
+  <a href="#week-5-aug-31-sep-6-reliability-logging-testing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Week 5 (Aug 31 - Sep 6): Explain-Chat feature, Testing &amp; Final Integration
+        Week 5 (Aug 31 - Sep 6): Reliability, Logging &amp; Testing
       
     </span>
   </a>
@@ -604,46 +604,48 @@
 <li><strong>Name:</strong> Omkar Shukla</li>
 <li><strong>Roll No:</strong> 1024030757</li>
 <li><strong>Project Name:</strong> Solar Sage AI</li>
-<li><strong>Role:</strong> Backend </li>
+<li><strong>Role:</strong> Full-Stack Developer (Backend lead; AI vision pipeline and upload interface)</li>
 </ul>
 <hr />
 <h2 id="week-1-aug-3-aug-9-team-formation-problem-understanding">Week 1 (Aug 3 - Aug 9): Team Formation &amp; Problem Understanding<a class="headerlink" href="#week-1-aug-3-aug-9-team-formation-problem-understanding" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Participated in team formation and initial discussions to define roles and responsibilities for the project.</li>
-<li>Studied and understood the problem statement around solar-panel maintenance and inefficient cleaning practices.</li>
-<li>Brainstormed potential ideas and approaches for building an AI-driven solution to the problem.</li>
+<li>Studied the problem statement around solar-panel maintenance and inefficient cleaning practices.</li>
+<li>Worked with Sahil to split the web application between us: I lead the backend and own the upload and live-inspection parts of the frontend.</li>
 <li>Discussed the overall project scope and direction as a team before finalizing the concept.</li>
 </ul>
 <hr />
 <h2 id="week-2-aug-10-aug-16-repository-setup-documentation">Week 2 (Aug 10 - Aug 16): Repository Setup &amp; Documentation<a class="headerlink" href="#week-2-aug-10-aug-16-repository-setup-documentation" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Created the project's GitHub repository by forking the provided course template.</li>
-<li>Set up the initial repository structure to align with the project's requirements.</li>
-<li>Formulated the introduction presentation, outlining the problem statement, proposed solution, and project objectives.</li>
+<li>Created the project's GitHub repository by forking the provided course template and set up its structure.</li>
+<li>Formulated the introduction presentation, outlining the problem statement, proposed solution and project objectives.</li>
 <li>Contributed to drafting the project proposal report, detailing the system concept and intended approach.</li>
+<li>Defined the shared data types (panel analysis and fleet report) with Sahil so the frontend and backend could be built in parallel.</li>
 </ul>
 <hr />
-<h2 id="week-3-aug-17-aug-23-backend-pipeline-design">Week 3 (Aug 17 - Aug 23): Backend Pipeline Design<a class="headerlink" href="#week-3-aug-17-aug-23-backend-pipeline-design" title="Permanent link">&para;</a></h2>
+<h2 id="week-3-aug-17-aug-23-ai-vision-pipeline">Week 3 (Aug 17 - Aug 23): AI Vision Pipeline<a class="headerlink" href="#week-3-aug-17-aug-23-ai-vision-pipeline" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Designed the overall backend pipeline architecture for the system, covering image upload, validation, and panel detection.</li>
-<li>Planned the sequence of processing stages, from receiving uploaded images to preparing them for analysis.</li>
-<li>Defined validation rules for incoming images, including file type, size, and batch constraints.</li>
-<li>Outlined the logic for detecting and handling individual panels within uploaded images.</li>
+<li>Designed and built the <code>/api/analyze</code> backend pipeline: image upload, validation, normalisation and panel detection.</li>
+<li>Integrated Google Gemini for the solar-panel check, panel detection and per-panel defect inspection against a 21-defect taxonomy.</li>
+<li>Implemented panel cropping with the <code>sharp</code> image library and validation of every AI response with Zod schemas.</li>
+<li>Added live streaming of results (NDJSON) so each panel appears as soon as it is analysed.</li>
 </ul>
 <hr />
-<h2 id="week-4-aug-24-aug-30-system-diagrams-backend-environment">Week 4 (Aug 24 - Aug 30): System Diagrams &amp; Backend Environment<a class="headerlink" href="#week-4-aug-24-aug-30-system-diagrams-backend-environment" title="Permanent link">&para;</a></h2>
+<h2 id="week-4-aug-24-aug-30-system-diagrams-upload-interface-security">Week 4 (Aug 24 - Aug 30): System Diagrams, Upload Interface &amp; Security<a class="headerlink" href="#week-4-aug-24-aug-30-system-diagrams-upload-interface-security" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Created Data Flow Diagrams (DFDs) and Use Case Diagrams using draw.io to formally document the system's architecture and interactions.</li>
-<li>Set up the backend development environment and organized the API route structure for the project.</li>
-<li>Implemented rate limiting to protect the system's AI calls from abuse and to control operating costs.</li>
-<li>Ensured the backend structure was organized in a way that supported scalable development going forward.</li>
+<li>Created Data Flow Diagrams (DFDs) and Use Case Diagrams using draw.io to document the system's architecture and interactions.</li>
+<li>Built the upload interface: drag and drop, paste, webcam capture and video-frame extraction, with the 24-file and file-size limits.</li>
+<li>Built the live inspection view that shows each panel's progress, and the Gallery page of sample images.</li>
+<li>Implemented rate limiting and input checks to protect the system's AI calls from abuse and control operating costs.</li>
 </ul>
 <hr />
-<h2 id="week-5-aug-31-sep-6-explain-chat-feature-testing-final-integration">Week 5 (Aug 31 - Sep 6): Explain-Chat feature, Testing &amp; Final Integration<a class="headerlink" href="#week-5-aug-31-sep-6-explain-chat-feature-testing-final-integration" title="Permanent link">&para;</a></h2>
-<p>Developed the explain endpoint, allowing users to receive plain-English explanations of specific defect types identified in their inspection reports.</p>
-<p>Built the chat endpoint, enabling users to ask open-ended follow-up questions grounded in their own inspection session data.</p>
-<p>Conducted end-to-end testing of the complete pipeline, including failure cases such as invalid photos and malformed AI responses.</p>
-<p>Finalized backend refinements and prepared the API layer for local testing and the final project demonstration.</p>
+<h2 id="week-5-aug-31-sep-6-reliability-logging-testing">Week 5 (Aug 31 - Sep 6): Reliability, Logging &amp; Testing<a class="headerlink" href="#week-5-aug-31-sep-6-reliability-logging-testing" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Added timeouts, a model fallback chain and a cooldown for failing models so the pipeline never hangs.</li>
+<li>Added audit logging across the backend pipeline to track performance and capture errors during processing.</li>
+<li>Conducted end-to-end testing of the complete pipeline with Sahil, including edge cases and failure conditions.</li>
+<li>Finalized backend refinements in preparation for the project demonstration.</li>
+</ul>
 
 
 
@@ -664,7 +666,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 15, 2026 03:01:48 UTC">September 15, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 01:51:11 UTC">December 1, 2026</span>
   </span>
 
     

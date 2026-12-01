@@ -536,10 +536,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#week-2-aug-10-aug-16-wireframing-frontend-environment" class="md-nav__link">
+  <a href="#week-2-aug-10-aug-16-wireframing-frontend-setup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Week 2 (Aug 10 - Aug 16): Wireframing &amp; Frontend Environment
+        Week 2 (Aug 10 - Aug 16): Wireframing &amp; Frontend Setup
       
     </span>
   </a>
@@ -547,10 +547,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#week-3-aug-17-aug-23-dashboard-panel-analysis-interface" class="md-nav__link">
+  <a href="#week-3-aug-17-aug-23-report-dashboard-synthesis-backend" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Week 3 (Aug 17 - Aug 23): Dashboard &amp; Panel Analysis Interface
+        Week 3 (Aug 17 - Aug 23): Report Dashboard &amp; Synthesis Backend
       
     </span>
   </a>
@@ -558,10 +558,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#week-4-aug-24-aug-30-ai-decision-data-visualization-integration" class="md-nav__link">
+  <a href="#week-4-aug-24-aug-30-history-compare-chat-simulator" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Week 4 (Aug 24 - Aug 30): AI Decision &amp; Data Visualization Integration
+        Week 4 (Aug 24 - Aug 30): History, Compare, Chat &amp; Simulator
       
     </span>
   </a>
@@ -569,10 +569,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#week-5-aug-31-sep-6-dashboard-refinement-final-testing" class="md-nav__link">
+  <a href="#week-5-aug-31-sep-6-deployment-polish-testing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Week 5 (Aug 31 - Sep 6): Dashboard Refinement &amp; Final Testing
+        Week 5 (Aug 31 - Sep 6): Deployment, Polish &amp; Testing
       
     </span>
   </a>
@@ -604,50 +604,48 @@
 <li><strong>Name:</strong> Sahil Soni</li>
 <li><strong>Roll No:</strong> 1024030760</li>
 <li><strong>Project Name:</strong> Solar Sage AI</li>
-<li><strong>Role:</strong> UI/UX &amp; Frontend Developer</li>
+<li><strong>Role:</strong> Full-Stack Developer (Frontend lead; report synthesis, chat and deployment backend)</li>
 </ul>
 <hr />
 <h2 id="week-1-aug-3-aug-9-uiux-ideation-system-flow-planning">Week 1 (Aug 3 - Aug 9): UI/UX Ideation &amp; System Flow Planning<a class="headerlink" href="#week-1-aug-3-aug-9-uiux-ideation-system-flow-planning" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Collaborated on understanding the solar-panel maintenance problem and defining the MVP requirements for Solar Sage AI.</li>
-<li>Studied the overall workflow involving drone inspection, computer vision, AI-agent decisions, and automated cleaning.</li>
-<li>Designed the initial UI/UX structure for presenting panel conditions, inspection results, and system decisions.</li>
-<li>Planned the application navigation, dashboard structure, and reusable frontend components.</li>
+<li>Worked with Omkar to split the web application between us: I lead the frontend and own the report, chat and deployment parts of the backend.</li>
+<li>Designed the initial UI/UX structure for presenting panel conditions, inspection results and maintenance recommendations.</li>
+<li>Planned the application navigation (Home, Inspect, Gallery, History, Compare) and the reusable component structure.</li>
 </ul>
 <hr />
-<h2 id="week-2-aug-10-aug-16-wireframing-frontend-environment">Week 2 (Aug 10 - Aug 16): Wireframing &amp; Frontend Environment<a class="headerlink" href="#week-2-aug-10-aug-16-wireframing-frontend-environment" title="Permanent link">&para;</a></h2>
+<h2 id="week-2-aug-10-aug-16-wireframing-frontend-setup">Week 2 (Aug 10 - Aug 16): Wireframing &amp; Frontend Setup<a class="headerlink" href="#week-2-aug-10-aug-16-wireframing-frontend-setup" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Set up the frontend development environment and organized the project structure.</li>
-<li>Created wireframes for the main monitoring dashboard and panel-analysis interfaces.</li>
-<li>Designed layouts for displaying solar-panel images, detected defects/dirt levels, and inspection results.</li>
-<li>Planned the visualization of AI-agent outputs and important system metrics in a user-friendly manner.</li>
+<li>Set up the Next.js, React, TypeScript and Tailwind CSS frontend and organised the component structure.</li>
+<li>Created wireframes for the inspection workspace, the executive report dashboard and the per-panel report sheet.</li>
+<li>Built the design system: colour tokens, typography, severity colour scale and motion guidelines.</li>
+<li>Defined the shared data types (panel analysis and fleet report) with Omkar so the frontend and backend could be built in parallel.</li>
 </ul>
 <hr />
-<h2 id="week-3-aug-17-aug-23-dashboard-panel-analysis-interface">Week 3 (Aug 17 - Aug 23): Dashboard &amp; Panel Analysis Interface<a class="headerlink" href="#week-3-aug-17-aug-23-dashboard-panel-analysis-interface" title="Permanent link">&para;</a></h2>
+<h2 id="week-3-aug-17-aug-23-report-dashboard-synthesis-backend">Week 3 (Aug 17 - Aug 23): Report Dashboard &amp; Synthesis Backend<a class="headerlink" href="#week-3-aug-17-aug-23-report-dashboard-synthesis-backend" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Developed the initial frontend dashboard for monitoring solar-panel inspection activities.</li>
-<li>Implemented UI components for displaying individual panel analysis, including panel scores and inspection information.</li>
-<li>Worked on interfaces for displaying computer-vision results and panel conditions.</li>
-<li>Designed the frontend flow for moving from image inspection to AI-based recommendations and cleaning actions.</li>
+<li>Developed the executive report dashboard: fleet health score, severity counts, ranked risks, recommendations and energy loss.</li>
+<li>Built the panel cards and the full-screen panel report sheet with defect bounding boxes drawn on the image.</li>
+<li>Implemented the report synthesis backend that sends the panel findings to GPT-OSS 120B on Groq and validates the returned JSON.</li>
+<li>Added the <code>/api/synthesize</code> route so a saved report can be rewritten for different audiences and languages.</li>
 </ul>
 <hr />
-<h2 id="week-4-aug-24-aug-30-ai-decision-data-visualization-integration">Week 4 (Aug 24 - Aug 30): AI Decision &amp; Data Visualization Integration<a class="headerlink" href="#week-4-aug-24-aug-30-ai-decision-data-visualization-integration" title="Permanent link">&para;</a></h2>
+<h2 id="week-4-aug-24-aug-30-history-compare-chat-simulator">Week 4 (Aug 24 - Aug 30): History, Compare, Chat &amp; Simulator<a class="headerlink" href="#week-4-aug-24-aug-30-history-compare-chat-simulator" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Integrated dynamic data into the frontend to display AI-agent decisions and panel-level analysis.</li>
-<li>Developed UI components for representing panel priority, dirt levels, efficiency gains, and other relevant metrics.</li>
-<li>Worked on visualizing the relationship between detected panel conditions and recommended cleaning actions.</li>
-<li>Improved the dashboard's navigation, responsiveness, and consistency across different screens.</li>
+<li>Implemented inspection history stored in the browser (IndexedDB), with the History and saved-inspection pages.</li>
+<li>Built the Compare and Timeline pages for side-by-side and before/after panel comparison.</li>
+<li>Developed the chat and defect-explainer features with their <code>/api/chat</code> and <code>/api/explain</code> routes, plus the what-if repair simulator.</li>
+<li>Added PDF and JSON export of reports and the shareable report link page.</li>
 </ul>
 <hr />
-<h2 id="week-5-aug-31-sep-6-dashboard-refinement-final-testing">Week 5 (Aug 31 - Sep 6): Dashboard Refinement &amp; Final Testing<a class="headerlink" href="#week-5-aug-31-sep-6-dashboard-refinement-final-testing" title="Permanent link">&para;</a></h2>
+<h2 id="week-5-aug-31-sep-6-deployment-polish-testing">Week 5 (Aug 31 - Sep 6): Deployment, Polish &amp; Testing<a class="headerlink" href="#week-5-aug-31-sep-6-deployment-polish-testing" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Refined the overall dashboard design to provide a professional and cohesive monitoring interface.</li>
-<li>Implemented and polished views for batch analysis, panel-level results, and performance comparisons.</li>
-<li>Added visual representations of important metrics such as dirt score, efficiency gain, and savings.</li>
-<li>Conducted frontend testing to ensure accurate data rendering and smooth navigation.</li>
-<li>Finalized UI/UX refinements and prepared the frontend for the final project demonstration.</li>
+<li>Deployed the application to Vercel and configured environment variables and the image-processing library for serverless use.</li>
+<li>Refined the dashboard design, responsiveness and animations for a polished, consistent interface.</li>
+<li>Added a local fallback report so users still get results if the synthesis service fails.</li>
+<li>Conducted frontend and end-to-end testing with Omkar and prepared the application for the project demonstration.</li>
 </ul>
-<p><em>Note: The dashboard shown on page 6 of the PDF report reflects this work, including panel analysis results, performance comparison, batch analysis, dirt scores, efficiency gains, and savings.</em></p>
 
 
 
@@ -668,7 +666,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 15, 2026 02:02:27 UTC">September 15, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 01:51:11 UTC">December 1, 2026</span>
   </span>
 
     
